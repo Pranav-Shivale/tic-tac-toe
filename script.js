@@ -41,7 +41,7 @@ const Player = function() {
       mark: "X",
     }, {
       name: "Player Two",
-      mark: "Y",
+      mark: "O",
     },
   ];
 
