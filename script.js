@@ -19,9 +19,10 @@ const Gameboard = function() {
   const placeMark = function(mark, row, col) {
     if(board[row][col] !== "") {
       console.log("Cannot place mark in occupied space!!");
-      return;
+      return false;
     }
     board[row][col] = mark;
+    return true;
   }
 
   const printBoard = () => console.table(board);
@@ -122,7 +123,12 @@ const Game = function() {
     
   const playRound = (row, col) => {
     console.log(`Placing ${currentPlayerName}'s mark in row ${row} and column ${col}...`);
-    board.placeMark(currentPlayerMark, row, col);    
+
+    const mark = board.placeMark(currentPlayerMark, row, col);    
+    if(!mark) {
+      printNewRound();
+      return;
+    }
 
     const win = checkWin(currentPlayerName, currentPlayerMark);
     if(win) {
