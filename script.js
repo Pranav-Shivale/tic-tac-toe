@@ -74,6 +74,8 @@ const Game = function() {
   const getCurrentPlayerName = () => currentPlayerName;
   const getCurrentPlayerMark = () => currentPlayerMark;
 
+  const getGameBoard = () => board.getBoard();
+
   const printNewRound = () => {
     board.printBoard();
     console.log(`${currentPlayerName}'s turn.`);
@@ -128,14 +130,14 @@ const Game = function() {
     if(win) {
       board.printBoard();
       board.clearBoard();
-      return;
+      return "win";
     }
 
     const tie = checkTie();
     if(tie) {
       board.printBoard();
       board.clearBoard();
-      return;
+      return "tie";
     }
 
     changeCurrentPlayer();
@@ -145,10 +147,53 @@ const Game = function() {
   printNewRound();
 
   return {
+    getGameBoard,
     playRound,
     getCurrentPlayerName,
     getCurrentPlayerMark,
   }
 }
 
-const game = Game();
+const ScreenController = function() {
+  const game = Game();
+
+  const grid = document.querySelector(".grid");
+  const turn = document.querySelector(".turn");
+
+  const addMark = (row, col) => {
+    const checkWinOrTie = game.playRound(row, col);
+    turn.textContent = game.getCurrentPlayerName() + "'s turn";
+    renderCells();
+    if(checkWinOrTie === "win") {
+      return turn.textContent = `${game.getCurrentPlayerName()} wins!`;
+    } else if(checkWinOrTie === "tie") {
+      return turn.textContent = "Game tied.";
+    }
+  }
+
+  const renderCells = () => {
+    grid.replaceChildren();
+    const currentBoard = game.getGameBoard();
+    for(let i = 0; i < 3; i++) {
+      for(let j = 0; j < 3; j++) {
+        const cell = document.createElement("button");
+        cell.classList.add("cell");
+        cell.textContent = currentBoard[i][j];
+        grid.appendChild(cell);
+
+        cell.addEventListener("click", () => {
+          if(currentBoard[i][j] != "") return;
+          addMark(i, j);
+        });
+      }
+    }
+  }
+
+  renderCells();
+
+  return {
+    renderCells,
+  }
+}
+
+ScreenController();
