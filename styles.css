@@ -29,6 +29,17 @@
   cursor: pointer;
 }
 
-.cell:hover{
+.cell:hover,
+.restart-btn:hover {
   background: rgb(0, 188, 188);
+}
+
+.restart-btn {
+  padding: 10px 20px;
+  font-size: 1.5em;
+  font-family: inherit;
+  background: aqua;
+  border: 1px solid black;
+  border-radius: 40px;
+  cursor: pointer;
 }
