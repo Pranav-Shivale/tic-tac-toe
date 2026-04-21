@@ -8,6 +8,39 @@
   <script src="./script.js" defer></script>
 </head>
 <body>
-  
+  <div class="container">
+    <h1>Tic Tac Toe</h1>
+
+    <h2 class="turn"></h2>
+
+    <div class="grid">
+      
+    </div>
+
+    <div class="buttons">
+      <button class="restart-btn">Restart</button>
+      <button class="player-name-btn">Set Player Names</button>
+    </div>
+  </div>
+
+  <dialog id="player-dialog">
+    <form class="player-name-form">
+      <button class="cancel-btn">X</button>
+
+      <div>
+        <label for="player-one">Enter Player One Name:</label>
+        <input type="text" name="player-one" id="player-one" required>
+      </div>
+
+      <div>
+        <label for="player-two">Enter Player Two Name:</label>
+        <input type="text" name="player-two" id="player-two" required>
+      </div>
+
+      <p>* Do not change names mid-game *</p>
+
+      <button class="ok-btn">OK</button>
+    </form>
+  </dialog>
 </body>
 </html>
