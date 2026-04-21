@@ -47,10 +47,13 @@ const Player = function() {
 
   const getPlayerName = (index) => players[index].name;
   const getPlayerMark = (index) => players[index].mark;
+
+  const changePlayerName = (index, changedName) => players[index].name = changedName; 
   
   return {
     getPlayerName,
     getPlayerMark,
+    changePlayerName,
   }
 }
 
@@ -58,13 +61,21 @@ const Game = function() {
   const board = Gameboard();
   const players = Player();
 
-  const playerOneName = players.getPlayerName(0);
-  const playerTwoName = players.getPlayerName(1);
+  let playerOneName = players.getPlayerName(0);
+  let playerTwoName = players.getPlayerName(1);
   const playerOneMark = players.getPlayerMark(0);
   const playerTwoMark = players.getPlayerMark(1);
 
   let currentPlayerName = playerOneName;
   let currentPlayerMark = playerOneMark;
+
+  const changeGamePlayerName = (index, changedName) => {
+    players.changePlayerName(index, changedName);
+    playerOneName = players.getPlayerName(0);
+    playerTwoName = players.getPlayerName(1);
+    currentPlayerName = playerOneName;
+    currentPlayerMark = playerOneMark;
+  }
 
   const changeCurrentPlayer = () => {
     currentPlayerName = currentPlayerName === playerOneName ? playerTwoName : playerOneName;
@@ -151,6 +162,7 @@ const Game = function() {
     playRound,
     getCurrentPlayerName,
     getCurrentPlayerMark,
+    changeGamePlayerName,
   }
 }
 
@@ -160,6 +172,15 @@ const ScreenController = function() {
   const grid = document.querySelector(".grid");
   const turn = document.querySelector(".turn");
   const restartBtn = document.querySelector(".restart-btn");
+  const playerDialog = document.querySelector("#player-dialog");
+  const playerNameForm = document.querySelector(".player-name-form");
+  const openDialogBtn = document.querySelector(".player-name-btn");
+  const cancelBtn = document.querySelector(".cancel-btn");
+  const okBtn = document.querySelector(".ok-btn");
+  const playerOne = document.querySelector("#player-one");
+  const playerTwo = document.querySelector("#player-two");
+
+  turn.textContent = game.getCurrentPlayerName() + "'s turn";
 
   const addMark = (row, col) => {
     const checkWinOrTie = game.playRound(row, col);
@@ -194,6 +215,25 @@ const ScreenController = function() {
     game.clearGameBoard();
     renderCells();
     turn.textContent = game.getCurrentPlayerName() + "'s turn";
+  });
+
+  openDialogBtn.addEventListener("click", () => {
+    playerDialog.showModal();
+  });
+
+  cancelBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    playerDialog.close();
+  });
+
+  okBtn.addEventListener("click", (e) => {
+    if(playerNameForm.checkValidity()) {
+      e.preventDefault();
+      game.changeGamePlayerName(0, playerOne.value);
+      game.changeGamePlayerName(1, playerTwo.value);
+      playerDialog.close();
+      turn.textContent = game.getCurrentPlayerName() + "'s turn";
+    }
   });
 
   renderCells();
