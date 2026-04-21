@@ -75,6 +75,7 @@ const Game = function() {
   const getCurrentPlayerMark = () => currentPlayerMark;
 
   const getGameBoard = () => board.getBoard();
+  const clearGameBoard = () => board.clearBoard();
 
   const printNewRound = () => {
     board.printBoard();
@@ -129,14 +130,12 @@ const Game = function() {
     const win = checkWin(currentPlayerName, currentPlayerMark);
     if(win) {
       board.printBoard();
-      board.clearBoard();
       return "win";
     }
 
     const tie = checkTie();
     if(tie) {
       board.printBoard();
-      board.clearBoard();
       return "tie";
     }
 
@@ -148,6 +147,7 @@ const Game = function() {
 
   return {
     getGameBoard,
+    clearGameBoard,
     playRound,
     getCurrentPlayerName,
     getCurrentPlayerMark,
@@ -159,6 +159,7 @@ const ScreenController = function() {
 
   const grid = document.querySelector(".grid");
   const turn = document.querySelector(".turn");
+  const restartBtn = document.querySelector(".restart-btn");
 
   const addMark = (row, col) => {
     const checkWinOrTie = game.playRound(row, col);
@@ -188,6 +189,12 @@ const ScreenController = function() {
       }
     }
   }
+
+  restartBtn.addEventListener("click", () => {
+    game.clearGameBoard();
+    renderCells();
+    turn.textContent = game.getCurrentPlayerName() + "'s turn";
+  });
 
   renderCells();
 
